@@ -1,60 +1,58 @@
-# 🚀 Aria – AI Productivity Coach Chatbot (Gemini)
+# Aria — AI Productivity Coach Chatbot (Gemini API)
 
-> **Final Project – AI Productivity and AI API Integration for Developers**
+> **Capstone Project — Hacktiv8 Indonesia: AI Productivity & AI API Integration for Developers (August 2026)**
 
-Aria is an AI-powered personal productivity coach built as a Single Page Application (SPA). She helps users with task planning, procrastination, time management, goal setting, and focus strategies.
-
-This version uses **Google Gemini 2.0 Flash API** for language processing.
+**Aria** is a full-stack AI personal productivity coach built with a **Node.js + Express** backend and a **React + Vite** Single Page Application frontend, powered by the **Google Gemini 2.0 Flash API**.
 
 ---
 
-## 🎯 Use Case
+## Capabilities
 
-**Personal Productivity Assistant** — users can chat with Aria to:
-
-- Plan their daily tasks and priorities
-- Learn and apply the Pomodoro technique
-- Overcome procrastination with actionable strategies
-- Set SMART goals and break them into steps
-- Get focus and deep-work tips
-- Manage stress and work-life balance
+- **Daily Task Planning & Prioritization:** Breaks ambiguous workloads into structured action items.
+- **Focus & Anti-Procrastination Workflows:** Applies Pomodoro blocks, time-boxing, and deep-work strategies.
+- **SMART Goal Decomposition:** Converts broad objectives into measurable weekly milestones.
+- **Secure Backend Proxy Pattern:** Keeps `GEMINI_API_KEY` isolated on the Express server via `.env` — never exposed to client bundles.
 
 ---
 
-## 🏗️ Architecture
+## Project Structure
 
-- **Backend**: Node.js + Express (handles Gemini API logic securely)
-- **Frontend**: React + Vite (SPA)
-- **AI API**: Google Gemini (`gemini-2.0-flash`)
-
-```
+```text
 .
 ├── backend/
-│   ├── server.js          # Express API server (port 3001)
-│   ├── .env               # GEMINI_API_KEY
+│   ├── server.js          # Express API proxy handling Gemini 2.0 Flash requests
+│   ├── .env.example       # Environment variable template (GEMINI_API_KEY, PORT)
 │   └── package.json
 ├── frontend/
-│   ├── src/               # React components (App.jsx)
-│   ├── vite.config.js     # Dev server & proxy to backend
+│   ├── src/App.jsx        # React chat interface & conversation state
+│   ├── vite.config.js     # Dev server & API proxy configuration
 │   └── package.json
-└── README.md
+└── All docs/
+    └── AUDIT.md           # Project audit notes
 ```
 
 ---
 
-## 🚀 Quick Start
+## Tech Stack
 
-### 1. Backend Setup
+- **Backend:** Node.js, Express, `@google/genai` / Google Gemini API (`gemini-2.0-flash`)
+- **Frontend:** React, Vite, CSS
+
+---
+
+## Getting Started
+
+### 1. Configure & Run Backend
 
 ```bash
 cd backend
-npm install
 cp .env.example .env
-# Edit .env and add your GEMINI_API_KEY
-npm run dev
+# Set GEMINI_API_KEY in backend/.env
+npm install
+npm start
 ```
 
-### 2. Frontend Setup (in a new terminal)
+### 2. Run Frontend
 
 ```bash
 cd frontend
@@ -62,22 +60,6 @@ npm install
 npm run dev
 ```
 
-Open → **http://localhost:3000** (or whichever port Vite gives you, usually 5173 but configured to 3000).
-
-> **Demo Mode**: If no API key is configured, Aria runs in a limited demo mode that reminds you to set up the key.
-
 ---
 
-## 🖥️ Features
-
-- 💬 **Conversational AI** with session memory
-- ⚡ **Gemini 2.0 Flash** for fast, high-quality responses
-- 🌙 **Dark mode UI** with React state management
-- 🏎️ **Quick prompts** for common productivity topics
-- 🔒 **API key stays server-side** (never exposed to client)
-
----
-
-## 👤 Author
-
-Built as a Final Project for **AI Productivity and AI API Integration for Developers** course.
+*Built by [Maulana Habibie](https://portofolio-maulana-habibie.vercel.app) — QA Automation & API Test Engineer.*
